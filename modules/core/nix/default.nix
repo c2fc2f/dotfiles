@@ -5,7 +5,7 @@
 
   nixpkgs.config.allowUnfree = true;
 
-  home-manager.users.${username} = {
-    home.stateVersion = config.system.nixos.release;
+  home-manager.users.${username} = { config, ... }: {
+    home.stateVersion = config.home.version.release;
   };
 }
