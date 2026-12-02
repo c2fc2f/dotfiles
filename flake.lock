@@ -258,11 +258,11 @@
         "systems": "systems_3"
       },
       "locked": {
-        "lastModified": 1796139412,
-        "narHash": "sha256-AAvtS4z4Fis529saQ1+AlD4JrTgQ5n2R7ErNbgKm1e8=",
+        "lastModified": 1796245949,
+        "narHash": "sha256-GbIsjuSpcFkjBCbw2woJU7nydUffOgS9CTfhPWmQqas=",
         "owner": "Infinidoge",
         "repo": "nix-minecraft",
-        "rev": "b4f4b35ea4ed4182505eccf865db8948a79e6c69",
+        "rev": "7da5a6ace557751309ea95fae3ac9ed218111036",
         "type": "github"
       },
       "original": {
@@ -293,11 +293,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1796243970,
-        "narHash": "sha256-vZEmaa+wk3rEMQ+XocupsPBPZOrqAt7hdMRFw970Wjg=",
+        "lastModified": 1796244143,
+        "narHash": "sha256-kDnQDHcT4OAhM7oS3bApg8el9sUEa08U/IkPwrjjLvY=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "3641c97741f76bdc5e1ffbd2d56a33421bc65118",
+        "rev": "c5fefc937bc2437cacb2f9a413827d09e09f7c63",
         "type": "github"
       },
       "original": {
