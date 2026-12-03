@@ -198,6 +198,15 @@
         }
       );
 
+      overlays.default = import ./pkgs/top-level;
+
+      packages = eachSystem (
+        _: pkgs:
+        pkgs.lib.filterAttrs (
+          _: pkg: pkgs.lib.meta.availableOn pkgs.stdenv.hostPlatform pkg
+        ) (self.overlays.default pkgs pkgs)
+      );
+
       nixosConfigurations = nixpkgs.lib.mapAttrs (
         hostName: entry:
         nixpkgs.lib.nixosSystem {
@@ -217,6 +226,9 @@
             ./modules
             {
               nixpkgs.overlays = [
+                (final: prev: {
+                  custom = (prev.custom or { }) // (self.overlays.default final prev);
+                })
                 (final: _: {
                   unstable = import nixpkgs-unstable {
                     inherit (final) config;

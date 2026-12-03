@@ -1,7 +1,7 @@
-{ pkgs, username, ... }: {
-  nixpkgs.overlays = [ (import ./_overlay.nix) ];
+{ pkgs, username, ... }:
 
+{
   home-manager.users.${username} = {
-    home.packages = [ pkgs.custom.azlauncher ];
+    home.packages = [ pkgs.custom.az-launcher ];
   };
 }
