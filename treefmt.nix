@@ -1,5 +1,7 @@
 { pkgs, ... }:
-
+let
+  evaluates = pkg: (builtins.tryEval pkg.drvPath).success;
+in
 {
   projectRootFile = "flake.nix";
 
@@ -11,7 +13,7 @@
     rustfmt.enable = true;
 
     shellcheck = {
-      enable = pkgs.ghc.bootstrapAvailable;
+      enable = evaluates pkgs.shellcheck;
 
       external-sources = true;
       extra-checks = [ "all" ];
@@ -37,7 +39,7 @@
 
     deadnix.enable = true;
     nixfmt = {
-      enable = pkgs.ghc.bootstrapAvailable;
+      enable = evaluates pkgs.nixfmt;
 
       width = 70;
       strict = true;
