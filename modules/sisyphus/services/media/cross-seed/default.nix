@@ -63,6 +63,8 @@ in
   };
 
   sops.templates."cross-seed.json" = {
+    restartUnits = [ "cross-seed.service" ];
+
     content = ''
       {
         "apiKey": "${config.sops.placeholder."cross-seed/apiKey"}",
@@ -103,7 +105,6 @@ in
   ];
 
   systemd.services.cross-seed = {
-    restartTriggers = [ config.sops.templates."cross-seed.json".path ];
     serviceConfig.ReadWritePaths = [ cfg.directory ];
   };
 
