@@ -6,11 +6,11 @@
 
 stdenv.mkDerivation rec {
   pname = "ublock-origin-chromium";
-  version = "1.77.5b9";
+  version = "1.77.5b10";
 
   src = fetchzip {
     url = "https://github.com/gorhill/uBlock/releases/download/${version}/uBlock0_${version}.chromium.zip";
-    hash = "sha256-Len7WBDCZLGmZ3WsamXsyp70CpqZKXZ3Vdrw11fP5ug=";
+    hash = "sha256-gTssVmYjoBjmp6/CW+3Eh5VBw2u85+yXTnwnootSI0k=";
   };
 
   dontBuild = true;
