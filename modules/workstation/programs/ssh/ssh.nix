@@ -1,4 +1,5 @@
 {
+  pkgs,
   lib,
   username,
   systemInfo,
@@ -19,6 +20,7 @@ in
         ControlPersist = "10m";
         ServerAliveInterval = 10;
         ServerAliveCountMax = 3;
+        PKCS11Provider = "${pkgs.opensc}/lib/opensc-pkcs11.so";
       };
 
       "Host github" = {

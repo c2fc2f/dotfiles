@@ -1,21 +1,35 @@
+{ lib, ... }:
+
 {
-  services.pcscd.enable = true;
-  hardware.gpgSmartcards.enable = true;
+  options.security.pam.services = lib.mkOption {
+    type = lib.types.attrsOf (
+      lib.types.submodule {
+        config = {
+          unixAuth = lib.mkForce false;
+        };
+      }
+    );
+  };
 
-  security.pam = {
-    u2f = {
-      enable = true;
+  config = {
+    services.pcscd.enable = true;
+    hardware.gpgSmartcards.enable = true;
 
-      settings = {
-        cue = true;
+    security.pam = {
+      u2f = {
+        enable = true;
 
-        origin = "nixos";
-        appid = "nixos";
+        settings = {
+          cue = true;
 
-        # pamu2fcfg -u `whoami` -o nixos -i nixos
-        authfile = "${./assets/u2f_keys}";
+          origin = "nixos";
+          appid = "nixos";
+
+          # pamu2fcfg -u `whoami` -o nixos -i nixos
+          authfile = "${./assets/u2f_keys}";
+        };
+        control = "sufficient";
       };
-      control = "required";
     };
   };
 }

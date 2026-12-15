@@ -73,6 +73,8 @@ in
 
     services.ssh-agent = {
       enable = true;
+
+      pkcs11Whitelist = [ "${pkgs.opensc}/lib/opensc-pkcs11.so" ];
     };
 
     systemd.user.services.ssh-agent = {
