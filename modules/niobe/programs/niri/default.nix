@@ -20,8 +20,9 @@ in
               };
             };
           };
-          "HDMI-A-3" = {
-            mode = "1920x1080@100.047";
+          "DP-4" = {
+            mode = "2560x1440@240.000";
+            focus-at-startup = { };
             position = _: {
               props = {
                 x = 0;
@@ -29,11 +30,11 @@ in
               };
             };
           };
-          "DP-3" = {
-            mode = "1920x1080@60.000";
+          "HDMI-A-3" = {
+            mode = "1920x1080@100.047";
             position = _: {
               props = {
-                x = 1920;
+                x = 2560;
                 y = 0;
               };
             };
@@ -53,8 +54,19 @@ in
         };
 
         workspaces = {
-          "entertainment".open-on-output = "DP-3";
+          "browser".open-on-output = "DP-4";
+
+          "_w2".open-on-output = "DP-4";
+          "_w3".open-on-output = "DP-4";
+          "_w4".open-on-output = "DP-4";
+          "_w5".open-on-output = "DP-4";
+          "_w6".open-on-output = "DP-4";
+          "_w7".open-on-output = "DP-4";
+          "_w8".open-on-output = "DP-4";
+
+          "entertainment".open-on-output = "HDMI-A-3";
           "chat".open-on-output = "DP-2";
+          "magic".open-on-output = "DP-4";
         };
       };
     }
