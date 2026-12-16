@@ -15,12 +15,16 @@
 */
 {
   home-manager.users.${username} = {
-    imports = [ nix-index-database.homeModules.nix-index ];
+    imports = [ nix-index-database.homeModules.default ];
 
     programs.nix-index-database = {
       comma = {
         enable = true;
       };
     };
+
+    programs.zsh.initContent = ''
+      compdef _precommand ,
+    '';
   };
 }
