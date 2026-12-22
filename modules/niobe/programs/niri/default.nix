@@ -55,8 +55,8 @@ in
 
         workspaces = {
           "browser".open-on-output = "DP-4";
+          "dotfiles".open-on-output = "DP-4";
 
-          "_w2".open-on-output = "DP-4";
           "_w3".open-on-output = "DP-4";
           "_w4".open-on-output = "DP-4";
           "_w5".open-on-output = "DP-4";

@@ -5,28 +5,13 @@
   lib,
   pkgs,
   rootDomain,
+  username,
   ...
 }:
-let
-  inherit (pkgs.stdenv.hostPlatform) system;
-
-  toggleMagic = pkgs.writeShellApplication {
-    name = "toggle-magic";
-    runtimeInputs = with pkgs; [ jq ];
-    text = ''
-      CURRENT_WS=$(niri msg --json workspaces | jq -r '.[] | select(.is_focused == true) | .name')
-      if [ "$CURRENT_WS" == "magic" ]; then
-        niri msg action focus-workspace-previous
-      else
-        niri msg action focus-workspace "magic"
-      fi
-    '';
-  };
-in
 nix-wrapper.wrappers.niri.wrap {
   inherit pkgs;
 
-  package = niri.packages.${system}.default;
+  package = niri.packages.${pkgs.stdenv.hostPlatform.system}.default;
 
   runtimePkgs = with pkgs; [ xwayland-satellite ];
 
@@ -61,7 +46,7 @@ nix-wrapper.wrappers.niri.wrap {
       "Mod+Shift+Down".move-window-down = { };
 
       "Mod+ampersand".focus-workspace = "browser";
-      "Mod+eacute".focus-workspace = "_w2";
+      "Mod+eacute".focus-workspace = "dotfiles";
       "Mod+quotedbl".focus-workspace = "_w3";
       "Mod+apostrophe".focus-workspace = "_w4";
       "Mod+parenleft".focus-workspace = "_w5";
@@ -70,10 +55,23 @@ nix-wrapper.wrappers.niri.wrap {
       "Mod+underscore".focus-workspace = "_w8";
       "Mod+ccedilla".focus-workspace = "entertainment";
       "Mod+agrave".focus-workspace = "chat";
-      "Mod+S".spawn = lib.getExe toggleMagic;
+      "Mod+S".spawn = lib.getExe (
+        pkgs.writeShellApplication {
+          name = "toggle-magic";
+          runtimeInputs = with pkgs; [ jq ];
+          text = ''
+            CURRENT_WS=$(niri msg --json workspaces | jq -r '.[] | select(.is_focused == true) | .name')
+            if [ "$CURRENT_WS" == "magic" ]; then
+              niri msg action focus-workspace-previous
+            else
+              niri msg action focus-workspace "magic"
+            fi
+          '';
+        }
+      );
 
       "Mod+Shift+ampersand".move-column-to-workspace = "browser";
-      "Mod+Shift+eacute".move-column-to-workspace = "_w2";
+      "Mod+Shift+eacute".move-column-to-workspace = "dotfiles";
       "Mod+Shift+quotedbl".move-column-to-workspace = "_w3";
       "Mod+Shift+apostrophe".move-column-to-workspace = "_w4";
       "Mod+Shift+parenleft".move-column-to-workspace = "_w5";
@@ -85,7 +83,7 @@ nix-wrapper.wrappers.niri.wrap {
       "Mod+Shift+S".move-column-to-workspace = "magic";
 
       "Print".spawn = [
-        (lib.getExe focal.packages.${system}.default)
+        (lib.getExe focal.packages.${pkgs.stdenv.hostPlatform.system}.default)
         "image"
         "--area"
         "selection"
@@ -145,8 +143,8 @@ nix-wrapper.wrappers.niri.wrap {
 
     workspaces = {
       "browser" = { };
+      "dotfiles" = { };
 
-      "_w2" = { };
       "_w3" = { };
       "_w4" = { };
       "_w5" = { };
@@ -159,6 +157,22 @@ nix-wrapper.wrappers.niri.wrap {
       "magic" = { };
     };
 
+    spawn-at-startup = [
+      [
+        "kitty"
+        "--class"
+        "dotfiles-vim"
+        "--directory"
+        "/home/${username}/git/dotfiles"
+        "vim"
+      ]
+      [
+        "sh"
+        "-c"
+        "sleep 1 && exec kitty --class dotfiles-term --directory /home/${username}/git/dotfiles"
+      ]
+    ];
+
     window-rules = [
       {
         matches = [
@@ -167,6 +181,14 @@ nix-wrapper.wrappers.niri.wrap {
         ];
         open-on-workspace = "browser";
         open-maximized = true;
+      }
+      {
+        matches = [
+          { app-id = "^dotfiles-vim$"; }
+          { app-id = "^dotfiles-term$"; }
+        ];
+        open-on-workspace = "dotfiles";
+        open-maximized = false;
       }
       {
         matches = [
