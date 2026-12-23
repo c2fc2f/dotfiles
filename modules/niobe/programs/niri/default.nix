@@ -39,6 +39,16 @@ in
               };
             };
           };
+          "DP-3" = {
+            mode = "1920x1080@60.000";
+            transform = "180";
+            position = _: {
+              props = {
+                x = 320;
+                y = -1080;
+              };
+            };
+          };
         };
 
         input = {
@@ -62,7 +72,7 @@ in
           "_w5".open-on-output = "DP-4";
           "_w6".open-on-output = "DP-4";
           "_w7".open-on-output = "DP-4";
-          "_w8".open-on-output = "DP-4";
+          "_w8".open-on-output = "DP-3";
 
           "entertainment".open-on-output = "HDMI-A-3";
           "chat".open-on-output = "DP-2";
