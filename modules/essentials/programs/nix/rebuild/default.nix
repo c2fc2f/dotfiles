@@ -6,16 +6,14 @@
   username,
   hostName,
   systemInfo,
-  builders,
   rootDomain,
   ...
 }:
-with lib;
 let
-  mainBuilder = builtins.elemAt builders 0;
-  serverHosts = filter (
-    name: elem "server" systemInfo.${name}.groups && name != hostName
-  ) (attrNames systemInfo);
+  mainBuilder = "sisyphus"; # TODO: remove me
+  serverHosts = lib.filter (
+    name: lib.elem "server" systemInfo.${name}.groups && name != hostName
+  ) (lib.attrNames systemInfo);
 
   genCase = name: ''
     ${name} )
@@ -93,9 +91,9 @@ in
                   "$@"
               fi
               ;;
-          ${clib.indent 2 (concatStringsSep "" (map genCase serverHosts))}
+          ${clib.indent 2 (lib.concatStringsSep "" (map genCase serverHosts))}
             * )
-              echo "Usage: $0 [local|${concatStringsSep "|" serverHosts}] [--builder <hostname>|local|self]"
+              echo "Usage: $0 [local|${lib.concatStringsSep "|" serverHosts}] [--builder <hostname>|local|self]"
               echo ""
               echo "Default Builder: ${mainBuilder}"
               exit 1
