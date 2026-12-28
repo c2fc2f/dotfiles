@@ -20,7 +20,10 @@
       in
       lib.imap0 (_idx: builder: {
         hostName = "${builder}.${rootDomain}";
-        system = "x86_64-linux";
+        systems = [
+          "x86_64-linux"
+          "aarch64-linux"
+        ];
         protocol = "ssh-ng";
         sshUser = username;
 
