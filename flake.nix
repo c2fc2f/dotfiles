@@ -84,10 +84,6 @@
     let
       username = "c2fc2f";
       hostHeader = "sisyphus";
-      builders = [
-        "sisyphus"
-        "sisyphe"
-      ];
 
       rootDomain = {
         sld = "sagbot";
@@ -129,6 +125,7 @@
         sisyphe = {
           groups = [
             # keep-sorted start
+            "compute"
             "essentials"
             "server"
             # keep-sorted end
@@ -137,6 +134,7 @@
         sisyphus = {
           groups = [
             # keep-sorted start
+            "compute"
             "essentials"
             "server"
             "tunnels"
@@ -216,7 +214,6 @@
             inherit systemInfo;
             inherit username;
             inherit hostHeader;
-            inherit builders;
             inherit rootDomain;
           }
           // entry
