@@ -170,7 +170,7 @@ nix-wrapper.wrappers.niri.wrap {
       [
         "sh"
         "-c"
-        "sleep 1 && exec kitty --class dotfiles-term --directory /home/${username}/git/dotfiles"
+        "sleep 2 && exec kitty --class dotfiles-term --directory /home/${username}/git/dotfiles"
       ]
     ];
 
@@ -194,6 +194,7 @@ nix-wrapper.wrappers.niri.wrap {
       {
         matches = [
           { app-id = "chrome-www.youtube.com__-Default"; }
+          { app-id = "org.jellyfin.JellyfinDesktop"; }
           { app-id = "spotify"; }
         ];
         open-on-workspace = "entertainment";
