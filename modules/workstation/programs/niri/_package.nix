@@ -4,8 +4,9 @@
   focal,
   lib,
   pkgs,
-  rootDomain,
   username,
+  hosts,
+  hostHeader,
   ...
 }:
 nix-wrapper.wrappers.niri.wrap {
@@ -213,7 +214,12 @@ nix-wrapper.wrappers.niri.wrap {
       {
         matches = [
           { app-id = "chrome-claude.ai__-Default"; }
-          { app-id = "chrome-chat.${rootDomain}__-Default"; }
+          {
+            app-id = "chrome-${
+              lib.removePrefix "https://"
+                hosts.${hostHeader}.services.librechat.env.DOMAIN_CLIENT
+            }__-Default";
+          }
           { app-id = "chrome-gemini.google.com__-Default"; }
         ];
         open-on-workspace = "magic";

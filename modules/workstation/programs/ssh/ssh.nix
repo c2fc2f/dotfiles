@@ -3,7 +3,7 @@
   lib,
   username,
   systemInfo,
-  rootDomain,
+  hosts,
   ...
 }:
 let
@@ -32,7 +32,7 @@ in
       map (name: {
         name = "Host ${name}";
         value = {
-          hostname = "${name}.${rootDomain}";
+          hostname = hosts.${name}.networking.fqdn;
           user = username;
         };
       }) serverHosts

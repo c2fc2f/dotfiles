@@ -1,1 +1,9 @@
-{ networking.firewall.allowPing = false; }
+{ rootDomain, ... }:
+
+{
+  networking = {
+    domain = toString rootDomain;
+
+    firewall.allowPing = false;
+  };
+}

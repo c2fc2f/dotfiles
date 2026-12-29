@@ -7,6 +7,7 @@
   hostName,
   systemInfo,
   rootDomain,
+  hosts,
   ...
 }:
 let
@@ -21,21 +22,21 @@ let
         local )
           nh os switch \
             --hostname ${name} \
-            --target-host ${username}@${name}.${rootDomain} \
+            --target-host ${username}@${hosts.${name}.networking.fqdn} \
             "$@"
         ;;
         self )
           nh os switch \
             --hostname ${name} \
-            --build-host ${username}@${name}.${rootDomain} \
-            --target-host ${username}@${name}.${rootDomain} \
+            --build-host ${username}@${hosts.${name}.networking.fqdn} \
+            --target-host ${username}@${hosts.${name}.networking.fqdn} \
             "$@"
         ;;
         * )
           nh os switch \
             --hostname ${name} \
             --build-host ${username}@"$BUILDER_ARG".${rootDomain} \
-            --target-host ${username}@${name}.${rootDomain} \
+            --target-host ${username}@${hosts.${name}.networking.fqdn} \
             "$@"
         ;;
         esac

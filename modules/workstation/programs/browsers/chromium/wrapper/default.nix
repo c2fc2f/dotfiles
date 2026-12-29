@@ -3,7 +3,8 @@
   pkgs,
   lib,
   config,
-  rootDomain,
+  hostHeader,
+  hosts,
   ...
 }:
 let
@@ -37,7 +38,7 @@ let
     }
     {
       name = "SAGAI";
-      url = "https://chat.${rootDomain}";
+      url = hosts.${hostHeader}.services.librechat.env.DOMAIN_CLIENT;
     }
   ];
 

@@ -2,6 +2,8 @@
   clib,
   username,
   rootDomain,
+  hostHeader,
+  hosts,
   ...
 }:
 
@@ -14,16 +16,16 @@
       address = clib.decodeBase64 "YzJmYzJmQHNhZ2JvdC5jb20=";
       primary = true;
 
-      userName = clib.decodeBase64 "YzJmYzJm";
+      userName = username;
 
       smtp = {
-        host = clib.decodeBase64 "c2lzeXBodXMuc2FnYm90LmNvbQ==";
+        host = hosts.${hostHeader}.services.postfix.settings.main.myhostname;
         port = 465;
         tls.enable = true;
       };
 
       imap = {
-        host = clib.decodeBase64 "c2lzeXBodXMuc2FnYm90LmNvbQ==";
+        host = hosts.${hostHeader}.services.postfix.settings.main.myhostname;
         port = 993;
         tls.enable = true;
       };

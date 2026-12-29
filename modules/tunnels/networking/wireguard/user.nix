@@ -2,7 +2,7 @@
   config,
   hostName,
   lib,
-  rootDomain,
+  hosts,
   ...
 }:
 let
@@ -103,7 +103,7 @@ in
                 "0.0.0.0/0"
               ]
               ++ (lib.optional (value.address.private.ipv6 != null) "::/0");
-              Endpoint = "${name}.${rootDomain}:${toString value.ListenPort}";
+              Endpoint = "${hosts.${name}.networking.fqdn}:${toString value.ListenPort}";
               inherit (value) RouteTable;
             }
           ];

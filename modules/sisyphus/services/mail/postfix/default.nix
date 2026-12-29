@@ -1,9 +1,5 @@
-{
-  config,
-  hostName,
-  rootDomain,
-  ...
-}:
+{ config, rootDomain, ... }:
+
 {
   services.postfix = {
     enable = true;
@@ -14,7 +10,7 @@
     settings = {
       main = {
         mydomain = toString rootDomain;
-        myhostname = "${hostName}.${rootDomain}";
+        myhostname = config.networking.fqdn;
         mynetworks = [
           "127.0.0.0/8"
           "[::1]/128"

@@ -3,11 +3,18 @@
   config,
   hostName,
   hostHeader,
+  hosts,
   ...
 }:
 let
-  cfg = config.custom.vpn.servers.${hostName};
+  inherit (config.custom.vpn.servers.${hostName}.address.private)
+    ipv4
+    ipv6
+    ;
   inherit (config.custom.vpn.users.${hostHeader}) suffix;
+
+  port =
+    hosts.${hostHeader}.services.qbittorrent.serverConfig.BitTorrent.Session.Port;
 in
 {
   networking.nat = {
@@ -15,32 +22,32 @@ in
 
     forwardPorts = [
       {
-        sourcePort = 51413;
+        sourcePort = port;
         proto = "tcp";
-        destination = "${cfg.address.private.ipv4}${suffix}:51413";
+        destination = "${ipv4}${suffix}:${toString port}";
       }
       {
-        sourcePort = 51413;
+        sourcePort = port;
         proto = "udp";
-        destination = "${cfg.address.private.ipv4}${suffix}:51413";
+        destination = "${ipv4}${suffix}:${toString port}";
       }
     ]
-    ++ (lib.optionals (cfg.address.private.ipv6 != null) [
+    ++ (lib.optionals (ipv6 != null) [
       {
-        sourcePort = 51413;
+        sourcePort = port;
         proto = "tcp";
-        destination = "[${cfg.address.private.ipv6}${suffix}]:51413";
+        destination = "[${ipv6}${suffix}]:${toString port}";
       }
       {
-        sourcePort = 51413;
+        sourcePort = port;
         proto = "udp";
-        destination = "[${cfg.address.private.ipv6}${suffix}]:51413";
+        destination = "[${ipv6}${suffix}]:${toString port}";
       }
     ]);
   };
 
   networking.firewall = {
-    allowedTCPPorts = [ 51413 ];
-    allowedUDPPorts = [ 51413 ];
+    allowedTCPPorts = [ port ];
+    allowedUDPPorts = [ port ];
   };
 }

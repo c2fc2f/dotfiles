@@ -1,9 +1,9 @@
 {
   lib,
   username,
-  rootDomain,
   hostName,
   systemInfo,
+  hosts,
   ...
 }:
 
@@ -19,23 +19,18 @@
         );
       in
       lib.imap0 (_idx: builder: {
-        hostName = "${builder}.${rootDomain}";
+        hostName = hosts.${builder}.networking.fqdn;
         systems = [
-          "x86_64-linux"
-          "aarch64-linux"
-        ];
+          hosts.${builder}.nixpkgs.hostPlatform.system
+        ]
+        ++ hosts.${builder}.boot.binfmt.emulatedSystems;
         protocol = "ssh-ng";
         sshUser = username;
 
         maxJobs = 16;
         speedFactor = 1;
 
-        supportedFeatures = [
-          "kvm"
-          "big-parallel"
-          "nixos-test"
-          "benchmark"
-        ];
+        supportedFeatures = hosts.${builder}.nix.settings.system-features;
         mandatoryFeatures = [ ];
       }) builders;
   };

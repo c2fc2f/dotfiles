@@ -215,6 +215,10 @@
             inherit username;
             inherit hostHeader;
             inherit rootDomain;
+
+            hosts = nixpkgs.lib.mapAttrs (
+              _: host: host.config
+            ) self.nixosConfigurations;
           }
           // entry
           // inputs;

@@ -1,7 +1,7 @@
 {
   hostName,
   systemInfo,
-  rootDomain,
+  hosts,
   config,
   lib,
   pkgs,
@@ -21,7 +21,6 @@ let
       i: name: {
         inherit name;
         localIp = "127.10.80.${toString (i + 1)}";
-        remoteHost = "${name}.${rootDomain}";
       }
     ))
   ];
@@ -45,14 +44,18 @@ in
         serviceConfig = {
           ExecStart =
             let
-              inherit (config.services.shadowsocks) port;
-              inherit (srv) remoteHost localIp;
+              inherit (hosts.${srv.name}.services.shadowsocks)
+                port
+                encryptionMethod
+                ;
             in
             ''
               ${pkgs.shadowsocks-rust}/bin/sslocal \
-                --server-addr ${remoteHost}:${toString port} \
-                --encrypt-method chacha20-ietf-poly1305 \
-                --local-addr ${localIp}:1080 \
+                --server-addr ${
+                  hosts.${srv.name}.networking.fqdn
+                }:${toString port} \
+                --encrypt-method ${encryptionMethod} \
+                --local-addr ${srv.localIp}:1080 \
                 --plugin ${lib.getExe pkgs.shadowsocks-v2ray-plugin} \
                 -6
             '';
