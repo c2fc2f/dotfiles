@@ -3,6 +3,8 @@
 {
   home-manager.users.${username}.programs.nvf.settings.vim = {
     theme = {
+      enable = true;
+
       default = "catppuccin";
       themes.catppuccin = {
         enable = true;
