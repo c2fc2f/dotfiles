@@ -126,7 +126,7 @@
           imagebox = {
             padding = mkLiteral "20px";
             background-color = mkLiteral "transparent";
-            background-image = mkLiteral ''url("${builtins.toString ./assets/rofi.jpg}", height)'';
+            background-image = mkLiteral ''url("${./assets/rofi.jpg}", height)'';
             orientation = mkLiteral "vertical";
             children = [
               "inputbar"
