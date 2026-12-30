@@ -31,6 +31,12 @@ in
               default = false;
               description = "Automatically create a database named after this user and assign them full ownership permissions.";
             };
+
+            isAdmin = lib.mkOption {
+              type = lib.types.bool;
+              default = false;
+              description = "Whether to grant this user CouchDB server admin privileges.";
+            };
           };
         }
       );
@@ -45,6 +51,13 @@ in
   };
 
   config = lib.mkIf customCfg.enable {
+    assertions = [
+      {
+        assertion = !(customCfg.users ? ${cfg.adminUser});
+        message = "custom.services.${name}.users must not contain '${cfg.adminUser}': it is already managed as the main admin user.";
+      }
+    ];
+
     services.${name} = {
       enable = true;
 
@@ -142,6 +155,7 @@ in
                   user=$(echo "$entry" | jq -r '.key')
                   pwdFile=$(echo "$entry" | jq -r '.value.passwordFile')
                   ensureDBOwnership=$(echo "$entry" | jq -r '.value.ensureDBOwnership')
+                  isAdmin=$(echo "$entry" | jq -r '.value.isAdmin')
 
                   echo "Checking if user '$user' exists..."
                   USER_DOC_ID="org.couchdb.user:$user"
@@ -150,23 +164,56 @@ in
                     -u "${cfg.adminUser}:$ADMIN_PASS" \
                     "${couchdbUrl}/_users/$USER_DOC_ID")
 
-                  if [ "$HTTP_CODE" = "404" ]; then
-                    echo "Creating user '$user'..."
+                  case "$HTTP_CODE" in
+                    200)
+                      echo "Updating user '$user'..."
+                      # Reuse the current document: its _rev is required to update it.
+                      EXISTING_DOC=$(curl -sSf \
+                        -u "${cfg.adminUser}:$ADMIN_PASS" \
+                        "${couchdbUrl}/_users/$USER_DOC_ID")
+                      ;;
+                    404)
+                      echo "Creating user '$user'..."
+                      EXISTING_DOC='{"roles": []}'
+                      ;;
+                    *)
+                      echo "Error: could not look up user '$user' (HTTP $HTTP_CODE)." >&2
+                      exit 1
+                      ;;
+                  esac
 
-                    JSON_PAYLOAD=$(jq -n \
-                      --arg name "$user" \
-                      --rawfile pwd "$pwdFile" \
-                      '{name: $name, password: $pwd, roles: [], type: "user"}')
-
-                    curl -sf -X PUT \
+                  echo "$EXISTING_DOC" | jq \
+                    --arg name "$user" \
+                    --rawfile pwd "$pwdFile" \
+                    '. + {name: $name, password: $pwd, type: "user"}' \
+                    | curl -sSf -o /dev/null -X PUT \
                       -u "${cfg.adminUser}:$ADMIN_PASS" \
                       -H "Content-Type: application/json" \
-                      -d "$JSON_PAYLOAD" \
+                      --data-binary @- \
                       "${couchdbUrl}/_users/$USER_DOC_ID"
 
-                    echo "User '$user' creation process completed."
+                  ADMIN_CONFIG_URL="${couchdbUrl}/_node/_local/_config/admins/$user"
+
+                  if [ "$isAdmin" = "true" ]; then
+                    echo "Granting server admin privileges to '$user'..."
+                    jq -n --rawfile pwd "$pwdFile" '$pwd' | curl -sSf -o /dev/null -X PUT \
+                      -u "${cfg.adminUser}:$ADMIN_PASS" \
+                      -H "Content-Type: application/json" \
+                      --data-binary @- \
+                      "$ADMIN_CONFIG_URL"
                   else
-                    echo "User '$user' already exists or another HTTP error occurred (HTTP $HTTP_CODE)."
+                    HTTP_CODE=$(curl -s -o /dev/null -w "%{http_code}" -X DELETE \
+                      -u "${cfg.adminUser}:$ADMIN_PASS" \
+                      "$ADMIN_CONFIG_URL")
+
+                    case "$HTTP_CODE" in
+                      200) echo "Revoked server admin privileges from '$user'." ;;
+                      404) ;;
+                      *)
+                        echo "Error: could not revoke admin privileges from '$user' (HTTP $HTTP_CODE)." >&2
+                        exit 1
+                        ;;
+                    esac
                   fi
 
                   if [ "$ensureDBOwnership" = "true" ]; then
