@@ -278,11 +278,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798597527,
-        "narHash": "sha256-YOdQb5axJic+5/TceKtPeXVUS4XCDcRoL51A6X7sr/A=",
+        "lastModified": 1798602641,
+        "narHash": "sha256-Y7S2o9Hi0R/rfEdY3aZ6DcBBhX4zLl8A/qyDrwjzhFU=",
         "owner": "BirdeeHub",
         "repo": "nix-wrapper-modules",
-        "rev": "6992c7c36eec6f593e18ca8e8a2fad0eecc8b667",
+        "rev": "e1ccd7c750f2766960e6dc3d5e7a5d2044461a1a",
         "type": "github"
       },
       "original": {
@@ -293,11 +293,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1798602212,
-        "narHash": "sha256-wlfaNouztR2KeZU6TbyQsSEhpP49T95hYbUndvNY5ss=",
+        "lastModified": 1798602481,
+        "narHash": "sha256-whbqibmQmDRXJCM3BXAItta651Z/E2kqcwItPD1/8Dw=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "eb99deb32630a1c24905d8a9cecdb0858765cbb3",
+        "rev": "187090a5b8be01e1cfd25c0e69d9638017ab1dff",
         "type": "github"
       },
       "original": {
