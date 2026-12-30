@@ -10,6 +10,7 @@ in
       ${name} = {
         passwordFile = config.sops.secrets."${name}/couchdb/password".path;
         ensureDBOwnership = true;
+        isAdmin = true;
       };
     };
   };
