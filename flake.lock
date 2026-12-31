@@ -27,11 +27,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1798744604,
-        "narHash": "sha256-76hWWnMRTogl36cIKXu32/NIaKL5cTEdvIJjHUiJBlc=",
+        "lastModified": 1798750968,
+        "narHash": "sha256-q26ViEcW2dKxhLIpClrm31UlO6lgjKFt3N6W0uIq8+U=",
         "owner": "Association-ATACC",
         "repo": "ATACCotheque",
-        "rev": "e5145085750ff6d526ab13e815acfee5a89c687e",
+        "rev": "6425276a620dce9b74ed60d12ce574c0a99d26a1",
         "type": "github"
       },
       "original": {
@@ -314,11 +314,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1798749724,
-        "narHash": "sha256-wZpRG4LUQ/ml4+gLDQgg6kWVS7sbghnuCS2Zijov454=",
+        "lastModified": 1798750628,
+        "narHash": "sha256-VF4nHoPGIc45MHRHaOj4LYiyR4sT9TU7F524qAcRd/U=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "2bcf612692e149668c191eb76ab0e9115fab8101",
+        "rev": "56956fad60b75a4c668d7144736572e49318f30d",
         "type": "github"
       },
       "original": {
