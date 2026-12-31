@@ -7,6 +7,10 @@
       url = "github:Association-ATACC/homepage";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    ataccotheque = {
+      url = "github:Association-ATACC/ATACCotheque/2027";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     cliclicker = {
       url = "github:c2fc2f/cliclicker";
       inputs.nixpkgs.follows = "nixpkgs";

@@ -20,6 +20,27 @@
         "type": "github"
       }
     },
+    "ataccotheque": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798725552,
+        "narHash": "sha256-5AmAu9j4zUDTJx52twuAloUre3HNgE68E4JoZY2hhrI=",
+        "owner": "Association-ATACC",
+        "repo": "ATACCotheque",
+        "rev": "879b3ec6fb15f6c6a5dbff72ede653ca99ac46d0",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Association-ATACC",
+        "ref": "2027",
+        "repo": "ATACCotheque",
+        "type": "github"
+      }
+    },
     "cliclicker": {
       "inputs": {
         "nixpkgs": [
@@ -362,6 +383,7 @@
     "root": {
       "inputs": {
         "atacc-homepage": "atacc-homepage",
+        "ataccotheque": "ataccotheque",
         "cliclicker": "cliclicker",
         "fenix": "fenix",
         "focal": "focal",
