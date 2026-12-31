@@ -24,6 +24,21 @@ let
       )
     );
 
+  makeRedirectMap =
+    name: entries:
+    pkgs.writeText "haproxy-redirect-${name}.map" (
+      lib.strings.concatLines (
+        builtins.map (e: "${e.url} ${e.target}") entries
+      )
+    );
+
+  redirectExactMap = makeRedirectMap "exact" (
+    builtins.filter (e: !e.preservePath) cfg.maps.redirect
+  );
+  redirectPrefixMap = makeRedirectMap "prefix" (
+    builtins.filter (e: e.preservePath) cfg.maps.redirect
+  );
+
   makeAuthMap =
     map:
     pkgs.writeText "haproxy-auth.map" (
@@ -405,6 +420,34 @@ in
           Map of regex to match the right backend for the URL
         '';
       };
+
+      redirect = lib.mkOption {
+        type = lib.types.listOf (
+          lib.types.submodule {
+            options = {
+              url = lib.mkOption {
+                type = lib.types.str;
+                example = "old.example.com/";
+                description = "Prefix (host + path) that the request must start with.";
+              };
+
+              target = lib.mkOption {
+                type = lib.types.str;
+                example = "https://new.example.com";
+                description = "URL to redirect to.";
+              };
+
+              preservePath = lib.mkOption {
+                type = lib.types.bool;
+                default = false;
+                description = "Append the original path and query string to the target.";
+              };
+            };
+          }
+        );
+        default = [ ];
+        description = "Map of URL prefixes to redirect targets.";
+      };
     };
 
     inherit extraConfig;
@@ -469,6 +512,9 @@ in
           option forwardfor
           http-request set-header X-Forwarded-Proto https if { ssl_fc }
           http-response set-header Strict-Transport-Security "max-age=16000000; includeSubDomains; preload;"
+
+          http-request redirect location %[base,map_beg(${redirectExactMap})] code 302 if { base,map_beg(${redirectExactMap}) -m found }
+          http-request redirect prefix %[base,map_beg(${redirectPrefixMap})] code 302 if { base,map_beg(${redirectPrefixMap}) -m found }
 
           ${lib.optionalString cfg.auth.enable (
             clib.indent 2 ''
